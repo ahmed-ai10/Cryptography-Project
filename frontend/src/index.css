@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-green-600 text-white px-4 py-2 rounded-md font-medium text-sm
+           hover:bg-green-700 active:bg-green-800
+           focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2
+           transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-gray-700 px-4 py-2 rounded-md font-medium text-sm
+           border border-gray-200 hover:bg-gray-50 hover:border-gray-300
+           focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2
+           transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-gray-500 px-3 py-2 rounded-md font-medium text-sm
+           hover:bg-gray-100 hover:text-gray-700
+           focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1
+           transition-colors duration-150 cursor-pointer;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-200 rounded-md text-sm text-black
+           placeholder:text-gray-400
+           focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent
+           transition-shadow duration-150 bg-white;
+  }
+
+  .textarea-field {
+    @apply w-full px-3 py-2 border border-gray-200 rounded-md text-sm text-black
+           placeholder:text-gray-400 font-mono
+           focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent
+           transition-shadow duration-150 bg-white resize-none;
+  }
+
+  .result-box {
+    @apply w-full px-3 py-3 border border-gray-100 rounded-md text-sm font-mono
+           bg-gray-50 text-gray-800 break-all min-h-[80px];
+  }
+
+  .card {
+    @apply bg-white border border-gray-100 rounded-lg p-5 shadow-sm
+           hover:shadow-md transition-shadow duration-200;
+  }
+
+  .section-label {
+    @apply text-xs font-medium text-gray-500 uppercase tracking-wide mb-1;
+  }
+
+  .toggle-btn {
+    @apply px-4 py-1.5 text-sm font-medium rounded transition-colors duration-150 cursor-pointer;
+  }
+
+  .toggle-btn-active {
+    @apply bg-green-600 text-white;
+  }
+
+  .toggle-btn-inactive {
+    @apply text-gray-500 hover:text-gray-700 hover:bg-gray-100;
+  }
+}
+
+/* Sidebar transition */
+.sidebar-transition {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Strength bar animation */
+@keyframes fill-bar {
+  from { width: 0; }
+}
+.strength-bar {
+  animation: fill-bar 0.4s ease-out forwards;
+}
