@@ -1,80 +1,93 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, ShieldCheck, Hash, KeyRound, ArrowRight, ShieldAlert } from 'lucide-react';
+import { Lock, ShieldCheck, Hash, KeyRound, ArrowUpRight, Sparkles, Terminal } from 'lucide-react';
 import { TOOL_CARDS } from '../data/mockData';
 import { FeatureBadge } from '../components/ui';
 import type { ToolCard } from '../types';
 
 const ICONS: Record<string, React.ReactNode> = {
-  classical: <Lock size={22} className="text-green-600" />,
-  modern:    <ShieldCheck size={22} className="text-green-600" />,
-  sha256:    <Hash size={22} className="text-green-600" />,
-  password:  <KeyRound size={22} className="text-green-600" />,
+  classical: <Lock size={20} className="text-green-600" />,
+  modern:    <ShieldCheck size={20} className="text-green-600" />,
+  sha256:    <Hash size={20} className="text-green-600" />,
+  password:  <KeyRound size={20} className="text-green-600" />,
 };
 
 function ToolCardItem({ card }: { card: ToolCard }) {
   const navigate = useNavigate();
 
   return (
-    <div className="card flex flex-col gap-4 group">
+    <div
+      onClick={() => navigate(card.path)}
+      className="card flex flex-col gap-4 group cursor-pointer relative overflow-hidden"
+    >
+      {/* Top highlight bar on hover */}
+      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-green-400 to-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+
       {/* Icon + badge */}
       <div className="flex items-start justify-between">
-        <div className="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center border border-green-100">
+        <div className="w-11 h-11 bg-green-50/80 group-hover:bg-green-100/80 rounded-xl flex items-center justify-center border border-green-200/60 transition-colors">
           {ICONS[card.id]}
         </div>
-        {card.badge && <FeatureBadge label={card.badge} />}
+        <div className="flex items-center gap-2">
+          {card.badge && <FeatureBadge label={card.badge} />}
+          <div className="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-green-600 group-hover:text-white text-slate-400 flex items-center justify-center transition-all">
+            <ArrowUpRight size={15} />
+          </div>
+        </div>
       </div>
 
       {/* Title + description */}
       <div className="flex-1">
-        <h3 className="font-semibold text-sm text-black">{card.title}</h3>
-        <p className="mt-1 text-sm text-gray-500 leading-relaxed">{card.description}</p>
+        <h3 className="font-semibold text-base text-slate-900 group-hover:text-green-700 transition-colors">
+          {card.title}
+        </h3>
+        <p className="mt-1.5 text-sm text-slate-500 leading-relaxed">{card.description}</p>
       </div>
-
-      {/* CTA */}
-      <button
-        onClick={() => navigate(card.path)}
-        className="btn-primary flex items-center justify-center gap-2 w-full"
-      >
-        Open tool
-        <ArrowRight size={14} />
-      </button>
     </div>
   );
 }
 
 export default function Dashboard() {
   return (
-    <div>
-      {/* Welcome */}
-      <div className="mb-8 pb-6 border-b border-gray-100">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 bg-green-600 rounded-lg flex items-center justify-center">
-            <ShieldAlert size={18} className="text-white" />
+    <div className="space-y-8">
+      {/* Modern Hero Banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-slate-900 p-7 sm:p-8 text-white shadow-elevated">
+        {/* Decorative gradient orbs */}
+        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-green-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 left-10 h-56 w-56 rounded-full bg-emerald-500/10 blur-2xl" />
+
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-medium text-emerald-300 mb-4">
+            <Sparkles size={13} />
+            <span>Cryptography &amp; AI Security Workbench</span>
           </div>
-          <div>
-            <h1 className="text-xl font-semibold text-black">CipherShield</h1>
-            <p className="text-xs text-gray-400">Cryptography &amp; Security Platform</p>
+
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Welcome to CipherShield
+          </h1>
+          <p className="mt-2.5 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+            Explore historical and modern encryption standards, generate cryptographic digests, and
+            audit password resilience with AI-powered intelligence.
+          </p>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-400/20 rounded-full px-3 py-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+              Mock Mode Active (Frontend Prototype)
+            </span>
           </div>
-        </div>
-        <p className="text-sm text-gray-600 max-w-2xl leading-relaxed">
-          Explore classical and modern cryptographic algorithms, generate secure hashes, and
-          evaluate password strength — all in one place. Select a tool below to get started.
-        </p>
-        <div className="mt-3 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded px-2.5 py-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block" />
-            Running in mock mode — no backend connected
-          </span>
         </div>
       </div>
 
       {/* Tools grid */}
       <div>
-        <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">
-          Available Tools
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+            Cryptographic Modules
+          </h2>
+          <span className="text-xs text-slate-400">{TOOL_CARDS.length} tools available</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {TOOL_CARDS.map((card) => (
             <ToolCardItem key={card.id} card={card} />
           ))}
@@ -82,14 +95,19 @@ export default function Dashboard() {
       </div>
 
       {/* Info footer */}
-      <div className="mt-10 p-4 bg-gray-50 border border-gray-100 rounded-lg">
-        <h3 className="text-xs font-semibold text-gray-700 mb-1.5">About this platform</h3>
-        <p className="text-xs text-gray-500 leading-relaxed">
-          CipherShield is a frontend-only prototype. All cryptographic operations currently use
-          mock responses. Connect a FastAPI backend to process real encryption, decryption, hashing,
-          and AI analysis. Each tool is designed around typed request/response interfaces for seamless
-          API integration.
-        </p>
+      <div className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-soft flex items-start gap-3.5">
+        <div className="p-2 rounded-xl bg-slate-100 text-slate-600 shrink-0 mt-0.5">
+          <Terminal size={16} />
+        </div>
+        <div>
+          <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-wider">
+            Architecture Note
+          </h3>
+          <p className="text-xs text-slate-500 leading-relaxed mt-1">
+            CipherShield is architected with strongly-typed request/response interfaces, ready to
+            plug directly into a FastAPI backend for real-time encryption, hashing, and ML inference.
+          </p>
+        </div>
       </div>
     </div>
   );

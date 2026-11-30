@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { Trash2, Info } from 'lucide-react';
 import { mockClassicalCrypto } from '../data/mockData';
 import {
   PageHeader,
@@ -95,22 +95,22 @@ export default function ClassicalCrypto() {
     <div>
       <PageHeader
         title="Classical Cryptography"
-        description="Encrypt or decrypt text using historical cipher algorithms."
+        description="Encrypt or decrypt text using historical substitution and transposition ciphers."
       />
 
-      <div className="space-y-6">
+      <div className="panel-surface space-y-6">
         {/* Algorithm selector */}
         <div>
-          <span className="section-label block mb-2">Algorithm</span>
+          <span className="section-label block mb-2.5">Select Cipher Algorithm</span>
           <div className="flex flex-wrap gap-2">
             {ALGORITHMS.map((alg) => (
               <button
                 key={alg}
                 onClick={() => handleAlgorithmChange(alg)}
-                className={`px-3 py-1.5 text-sm rounded-md border font-medium transition-colors duration-100 ${
+                className={`px-3.5 py-2 text-xs sm:text-sm rounded-xl border font-medium transition-all duration-150 ${
                   algorithm === alg
-                    ? 'bg-green-600 text-white border-green-600'
-                    : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                    ? 'bg-green-600 text-white border-green-600 shadow-sm shadow-green-600/20'
+                    : 'bg-slate-50/80 text-slate-600 border-slate-200/80 hover:border-slate-300 hover:bg-white hover:text-slate-900'
                 }`}
               >
                 {ALGORITHM_CONFIG[alg].label}
@@ -120,21 +120,40 @@ export default function ClassicalCrypto() {
         </div>
 
         {/* Key help text */}
-        <div className="p-3 bg-gray-50 border border-gray-100 rounded-md text-xs text-gray-500">
-          <span className="font-medium text-gray-700">{config.label}:</span>{' '}
-          {config.keyHelp}
+        <div className="flex items-start gap-2.5 p-3.5 bg-slate-50 border border-slate-200/70 rounded-xl text-xs text-slate-600">
+          <Info size={15} className="text-green-600 shrink-0 mt-0.5" />
+          <div>
+            <span className="font-semibold text-slate-800">{config.label}:</span>{' '}
+            {config.keyHelp}
+          </div>
         </div>
 
-        {/* Mode toggle */}
-        <div>
-          <span className="section-label block mb-2">Operation</span>
-          <ModeToggle value={mode} onChange={setMode} />
+        {/* Mode & Key Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-end">
+          <div>
+            <span className="section-label block mb-2">Operation Mode</span>
+            <ModeToggle value={mode} onChange={setMode} />
+          </div>
+
+          <div>
+            <label className="section-label block mb-1.5" htmlFor="crypto-key">
+              {config.keyLabel}
+            </label>
+            <input
+              id="crypto-key"
+              type="text"
+              value={key}
+              onChange={(e) => setKey(e.target.value)}
+              className="input-field font-mono"
+              placeholder={config.keyPlaceholder}
+            />
+          </div>
         </div>
 
         {/* Text input */}
         <div>
           <label className="section-label block mb-1.5" htmlFor="input-text">
-            Input text
+            {mode === 'encrypt' ? 'Plaintext Message' : 'Ciphertext Input'}
           </label>
           <textarea
             id="input-text"
@@ -146,33 +165,18 @@ export default function ClassicalCrypto() {
           />
         </div>
 
-        {/* Key input */}
-        <div>
-          <label className="section-label block mb-1.5" htmlFor="crypto-key">
-            {config.keyLabel}
-          </label>
-          <input
-            id="crypto-key"
-            type="text"
-            value={key}
-            onChange={(e) => setKey(e.target.value)}
-            className="input-field"
-            placeholder={config.keyPlaceholder}
-          />
-        </div>
-
         {/* Error */}
         {error && <Alert level="error" message={error} />}
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5 pt-1">
           <button
             onClick={handleSubmit}
             disabled={loading}
             className="btn-primary flex items-center gap-2"
           >
             {loading ? <LoadingSpinner size={14} /> : null}
-            {loading ? 'Processing…' : mode === 'encrypt' ? 'Encrypt' : 'Decrypt'}
+            {loading ? 'Processing…' : mode === 'encrypt' ? 'Encrypt Text' : 'Decrypt Text'}
           </button>
           <button onClick={handleClear} className="btn-secondary flex items-center gap-2">
             <Trash2 size={14} />
@@ -182,10 +186,10 @@ export default function ClassicalCrypto() {
 
         {/* Result */}
         {result && (
-          <div className="pt-2">
+          <div className="pt-2 border-t border-slate-100">
             <ResultBox
               value={result}
-              label={mode === 'encrypt' ? 'Encrypted output' : 'Decrypted output'}
+              label={mode === 'encrypt' ? 'Encrypted Output' : 'Decrypted Output'}
             />
           </div>
         )}

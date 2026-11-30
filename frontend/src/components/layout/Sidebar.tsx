@@ -1,4 +1,3 @@
-
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -7,6 +6,7 @@ import {
   Hash,
   KeyRound,
   X,
+  Sparkles,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -30,7 +30,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
       {/* Mobile overlay */}
       {open && (
         <div
-          className="fixed inset-0 bg-black/30 z-20 lg:hidden"
+          className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-20 lg:hidden transition-opacity"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -39,23 +39,30 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
       {/* Sidebar panel */}
       <aside
         className={`
-          fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-100
+          fixed top-0 left-0 h-full w-64 bg-white/95 backdrop-blur-md border-r border-slate-200/80
           z-30 flex flex-col sidebar-transition
           lg:static lg:translate-x-0 lg:z-auto
           ${open ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
         {/* Logo */}
-        <div className="flex items-center justify-between h-14 px-5 border-b border-gray-100 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 bg-green-600 rounded-md flex items-center justify-center">
-              <ShieldCheck size={16} className="text-white" />
+        <div className="flex items-center justify-between h-16 px-5 border-b border-slate-100 shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-sm shadow-green-600/25">
+              <ShieldCheck size={17} className="text-white" />
             </div>
-            <span className="font-semibold text-sm tracking-tight text-black">CipherShield</span>
+            <div className="flex flex-col">
+              <span className="font-bold text-sm tracking-tight text-slate-900 leading-none">
+                CipherShield
+              </span>
+              <span className="text-[10px] font-medium text-green-600 mt-1">
+                Security Suite
+              </span>
+            </div>
           </div>
           <button
             onClick={onClose}
-            className="lg:hidden btn-ghost p-1.5 rounded"
+            className="lg:hidden btn-ghost p-1.5 rounded-lg"
             aria-label="Close menu"
           >
             <X size={16} />
@@ -63,12 +70,14 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
         </div>
 
         {/* Nav links */}
-        <nav className="flex-1 overflow-y-auto py-4 px-3">
-          <div className="mb-2 px-2">
-            <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Tools</span>
+        <nav className="flex-1 overflow-y-auto py-5 px-3.5">
+          <div className="mb-2.5 px-2.5">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              Workspace
+            </span>
           </div>
 
-          <ul className="space-y-0.5">
+          <ul className="space-y-1">
             {NAV_ITEMS.map(({ label, path, Icon }) => {
               const isActive =
                 path === '/'
@@ -81,20 +90,25 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                     to={path}
                     onClick={onClose}
                     className={`
-                      flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium
-                      transition-colors duration-100 group
+                      flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+                      transition-all duration-150 group relative
                       ${isActive
-                        ? 'bg-green-50 text-green-700'
-                        : 'text-gray-600 hover:bg-gray-50 hover:text-black'}
+                        ? 'bg-green-50/90 text-green-800 shadow-sm ring-1 ring-green-500/20'
+                        : 'text-slate-600 hover:bg-slate-100/70 hover:text-slate-900'}
                     `}
                   >
-                    <Icon
-                      size={16}
-                      className={isActive ? 'text-green-600' : 'text-gray-400 group-hover:text-gray-600'}
-                    />
-                    {label}
+                    <div
+                      className={`p-1.5 rounded-lg transition-colors ${
+                        isActive
+                          ? 'bg-green-600 text-white shadow-sm'
+                          : 'bg-slate-100 text-slate-500 group-hover:bg-white group-hover:text-slate-700'
+                      }`}
+                    >
+                      <Icon size={14} />
+                    </div>
+                    <span className="truncate">{label}</span>
                     {isActive && (
-                      <span className="ml-auto w-1.5 h-1.5 rounded-full bg-green-500" />
+                      <span className="ml-auto w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]" />
                     )}
                   </NavLink>
                 </li>
@@ -104,9 +118,16 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
         </nav>
 
         {/* Footer */}
-        <div className="border-t border-gray-100 px-5 py-3 shrink-0">
-          <p className="text-[11px] text-gray-400">CipherShield Platform</p>
-          <p className="text-[11px] text-gray-300 mt-0.5">v1.0.0 · Frontend only</p>
+        <div className="p-3.5 shrink-0">
+          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+              <Sparkles size={13} className="text-green-600" />
+              <span>CipherShield v1.0</span>
+            </div>
+            <p className="text-[11px] text-slate-400 mt-1">
+              Client-side cryptography &amp; AI analysis sandbox.
+            </p>
+          </div>
         </div>
       </aside>
     </>

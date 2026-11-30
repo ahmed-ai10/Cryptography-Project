@@ -24,14 +24,18 @@ export function CopyButton({ text, className = '' }: CopyButtonProps) {
   return (
     <button
       onClick={handleCopy}
-      className={`btn-ghost flex items-center gap-1.5 text-xs ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-all duration-150 ${
+        copied
+          ? 'bg-green-50 text-green-700 border-green-200'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+      } ${className}`}
       disabled={!text}
       title="Copy to clipboard"
     >
       {copied ? (
         <>
           <Check size={13} className="text-green-600" />
-          <span className="text-green-600">Copied</span>
+          <span>Copied!</span>
         </>
       ) : (
         <>
@@ -55,12 +59,12 @@ interface ResultBoxProps {
 
 export function ResultBox({ value, label = 'Result', placeholder = 'Output will appear here' }: ResultBoxProps) {
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="section-label">{label}</span>
+        <span className="section-label mb-0">{label}</span>
         {value && <CopyButton text={value} />}
       </div>
-      <div className={`result-box ${!value ? 'text-gray-400 italic' : ''}`}>
+      <div className={`result-box ${!value ? 'text-slate-500 italic' : ''}`}>
         {value || placeholder}
       </div>
     </div>
@@ -68,7 +72,7 @@ export function ResultBox({ value, label = 'Result', placeholder = 'Output will 
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ModeToggle
+// ModeToggle (Modern Segmented Control)
 // ─────────────────────────────────────────────────────────────────────────────
 
 interface ModeToggleProps {
@@ -78,7 +82,7 @@ interface ModeToggleProps {
 
 export function ModeToggle({ value, onChange }: ModeToggleProps) {
   return (
-    <div className="flex items-center bg-gray-100 p-0.5 rounded-md w-fit">
+    <div className="inline-flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/60">
       {(['encrypt', 'decrypt'] as const).map((mode) => (
         <button
           key={mode}
@@ -97,10 +101,10 @@ export function ModeToggle({ value, onChange }: ModeToggleProps) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const ALERT_STYLES: Record<NotificationLevel, { bg: string; border: string; text: string; icon: React.ReactNode }> = {
-  info:    { bg: 'bg-blue-50',   border: 'border-blue-200',  text: 'text-blue-800',  icon: <Info size={15} /> },
-  success: { bg: 'bg-green-50',  border: 'border-green-200', text: 'text-green-800', icon: <CheckCircle size={15} /> },
-  error:   { bg: 'bg-red-50',    border: 'border-red-200',   text: 'text-red-800',   icon: <AlertCircle size={15} /> },
-  warning: { bg: 'bg-yellow-50', border: 'border-yellow-200',text: 'text-yellow-800',icon: <AlertTriangle size={15} /> },
+  info:    { bg: 'bg-sky-50/80',    border: 'border-sky-200/80',    text: 'text-sky-800',    icon: <Info size={16} className="text-sky-600" /> },
+  success: { bg: 'bg-green-50/80',  border: 'border-green-200/80',  text: 'text-green-800',  icon: <CheckCircle size={16} className="text-green-600" /> },
+  error:   { bg: 'bg-rose-50/80',   border: 'border-rose-200/80',   text: 'text-rose-800',   icon: <AlertCircle size={16} className="text-rose-600" /> },
+  warning: { bg: 'bg-amber-50/80',  border: 'border-amber-200/80',  text: 'text-amber-800',  icon: <AlertTriangle size={16} className="text-amber-600" /> },
 };
 
 interface AlertProps {
@@ -111,9 +115,9 @@ interface AlertProps {
 export function Alert({ level, message }: AlertProps) {
   const s = ALERT_STYLES[level];
   return (
-    <div className={`flex items-start gap-2.5 p-3 rounded-md border text-sm ${s.bg} ${s.border} ${s.text}`}>
+    <div className={`flex items-start gap-3 p-3.5 rounded-xl border text-sm ${s.bg} ${s.border} ${s.text}`}>
       <span className="mt-0.5 shrink-0">{s.icon}</span>
-      <span>{message}</span>
+      <span className="leading-relaxed">{message}</span>
     </div>
   );
 }
@@ -148,9 +152,9 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description }: PageHeaderProps) {
   return (
-    <div className="mb-6 pb-5 border-b border-gray-100">
-      <h1 className="text-xl font-semibold text-black">{title}</h1>
-      {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
+    <div className="mb-7">
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
+      {description && <p className="mt-1.5 text-sm text-slate-500 leading-relaxed">{description}</p>}
     </div>
   );
 }
@@ -161,7 +165,7 @@ export function PageHeader({ title, description }: PageHeaderProps) {
 
 export function FeatureBadge({ label }: { label: string }) {
   return (
-    <span className="inline-block text-xs font-medium bg-green-50 text-green-700 border border-green-200 rounded px-2 py-0.5">
+    <span className="inline-flex items-center text-[11px] font-semibold bg-green-50 text-green-700 border border-green-200/80 rounded-full px-2.5 py-0.5">
       {label}
     </span>
   );
@@ -173,10 +177,10 @@ export function FeatureBadge({ label }: { label: string }) {
 
 export function SectionDivider({ label }: { label: string }) {
   return (
-    <div className="flex items-center gap-3 my-5">
-      <div className="flex-1 h-px bg-gray-100" />
-      <span className="text-xs text-gray-400 font-medium">{label}</span>
-      <div className="flex-1 h-px bg-gray-100" />
+    <div className="flex items-center gap-3 my-6">
+      <div className="flex-1 h-px bg-slate-200/80" />
+      <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">{label}</span>
+      <div className="flex-1 h-px bg-slate-200/80" />
     </div>
   );
 }

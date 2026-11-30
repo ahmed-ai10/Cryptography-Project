@@ -1,4 +1,3 @@
-
 import { Menu, ShieldCheck } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 
@@ -7,7 +6,7 @@ interface TopbarProps {
 }
 
 const PAGE_TITLES: Record<string, string> = {
-  '/':          'Dashboard',
+  '/':          'Dashboard Overview',
   '/classical': 'Classical Cryptography',
   '/modern':    'Modern Cryptography',
   '/sha256':    'SHA-256 Hashing',
@@ -19,34 +18,41 @@ export default function Topbar({ onMenuToggle }: TopbarProps) {
   const pageTitle = PAGE_TITLES[location.pathname] ?? 'CipherShield';
 
   return (
-    <header className="h-14 bg-white border-b border-gray-100 flex items-center px-4 gap-3 shrink-0">
+    <header className="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/70 flex items-center px-4 sm:px-6 gap-3 shrink-0 sticky top-0 z-10">
       {/* Hamburger — mobile only */}
       <button
         onClick={onMenuToggle}
-        className="lg:hidden btn-ghost p-1.5 rounded"
+        className="lg:hidden btn-ghost p-2 rounded-xl"
         aria-label="Open menu"
       >
         <Menu size={18} />
       </button>
 
-      {/* Platform name — mobile only (desktop shows it in sidebar) */}
+      {/* Platform name — mobile only */}
       <div className="flex items-center gap-2 lg:hidden">
-        <div className="w-6 h-6 bg-green-600 rounded flex items-center justify-center">
-          <ShieldCheck size={13} className="text-white" />
+        <div className="w-7 h-7 bg-gradient-to-br from-green-500 to-emerald-700 rounded-lg flex items-center justify-center">
+          <ShieldCheck size={14} className="text-white" />
         </div>
-        <span className="font-semibold text-sm text-black">CipherShield</span>
+        <span className="font-bold text-sm text-slate-900">CipherShield</span>
       </div>
 
       {/* Page title — desktop */}
-      <span className="hidden lg:block font-medium text-sm text-black">{pageTitle}</span>
+      <div className="hidden lg:flex items-center gap-2 text-sm">
+        <span className="text-slate-400">Platform</span>
+        <span className="text-slate-300">/</span>
+        <span className="font-semibold text-slate-900">{pageTitle}</span>
+      </div>
 
       {/* Spacer */}
       <div className="flex-1" />
 
-      {/* Status chip */}
-      <div className="flex items-center gap-1.5 text-xs text-gray-500 bg-gray-50 border border-gray-100 rounded px-2.5 py-1">
-        <span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block" />
-        Mock mode active
+      {/* Status chip with live pulse */}
+      <div className="flex items-center gap-2 text-xs font-medium text-slate-600 bg-white border border-slate-200/80 shadow-sm rounded-full px-3 py-1.5">
+        <span className="relative flex h-2 w-2">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+        </span>
+        <span>Sandbox Mode</span>
       </div>
     </header>
   );
