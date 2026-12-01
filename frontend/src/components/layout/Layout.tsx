@@ -7,7 +7,7 @@ export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50 text-slate-900">
+    <div className="flex h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-neutral-950 dark:text-slate-100 transition-colors duration-200">
       {/* Sidebar */}
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -15,7 +15,7 @@ export default function Layout() {
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden relative">
         {/* Subtle decorative top glow */}
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-green-500/[0.04] to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-green-500/[0.04] dark:from-green-500/[0.07] to-transparent"
           aria-hidden="true"
         />
 

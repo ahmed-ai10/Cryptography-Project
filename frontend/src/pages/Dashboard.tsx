@@ -6,10 +6,10 @@ import { FeatureBadge } from '../components/ui';
 import type { ToolCard } from '../types';
 
 const ICONS: Record<string, React.ReactNode> = {
-  classical: <Lock size={20} className="text-green-600" />,
-  modern:    <ShieldCheck size={20} className="text-green-600" />,
-  sha256:    <Hash size={20} className="text-green-600" />,
-  password:  <KeyRound size={20} className="text-green-600" />,
+  classical: <Lock size={20} className="text-green-600 dark:text-green-400" />,
+  modern:    <ShieldCheck size={20} className="text-green-600 dark:text-green-400" />,
+  sha256:    <Hash size={20} className="text-green-600 dark:text-green-400" />,
+  password:  <KeyRound size={20} className="text-green-600 dark:text-green-400" />,
 };
 
 function ToolCardItem({ card }: { card: ToolCard }) {
@@ -25,12 +25,12 @@ function ToolCardItem({ card }: { card: ToolCard }) {
 
       {/* Icon + badge */}
       <div className="flex items-start justify-between">
-        <div className="w-11 h-11 bg-green-50/80 group-hover:bg-green-100/80 rounded-xl flex items-center justify-center border border-green-200/60 transition-colors">
+        <div className="w-11 h-11 bg-green-50/80 group-hover:bg-green-100/80 dark:bg-green-500/10 dark:group-hover:bg-green-500/20 rounded-xl flex items-center justify-center border border-green-200/60 dark:border-green-500/20 transition-colors">
           {ICONS[card.id]}
         </div>
         <div className="flex items-center gap-2">
           {card.badge && <FeatureBadge label={card.badge} />}
-          <div className="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-green-600 group-hover:text-white text-slate-400 flex items-center justify-center transition-all">
+          <div className="w-8 h-8 rounded-full bg-slate-50 dark:bg-neutral-800 group-hover:bg-green-600 group-hover:text-white text-slate-400 flex items-center justify-center transition-all">
             <ArrowUpRight size={15} />
           </div>
         </div>
@@ -38,10 +38,10 @@ function ToolCardItem({ card }: { card: ToolCard }) {
 
       {/* Title + description */}
       <div className="flex-1">
-        <h3 className="font-semibold text-base text-slate-900 group-hover:text-green-700 transition-colors">
+        <h3 className="font-semibold text-base text-slate-900 dark:text-white group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">
           {card.title}
         </h3>
-        <p className="mt-1.5 text-sm text-slate-500 leading-relaxed">{card.description}</p>
+        <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{card.description}</p>
       </div>
     </div>
   );
@@ -51,7 +51,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       {/* Modern Hero Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-slate-900 p-7 sm:p-8 text-white shadow-elevated">
+      <div className="relative overflow-hidden rounded-2xl bg-slate-900 dark:bg-neutral-900 dark:border dark:border-neutral-800 p-7 sm:p-8 text-white shadow-elevated">
         {/* Decorative gradient orbs */}
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-green-500/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 left-10 h-56 w-56 rounded-full bg-emerald-500/10 blur-2xl" />
@@ -73,7 +73,7 @@ export default function Dashboard() {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-400/20 rounded-full px-3 py-1">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-              Mock Mode Active (Frontend Prototype)
+              Connected to FastAPI Cryptography & ML Backend
             </span>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function Dashboard() {
       {/* Tools grid */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+          <h2 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
             Cryptographic Modules
           </h2>
           <span className="text-xs text-slate-400">{TOOL_CARDS.length} tools available</span>
@@ -95,15 +95,15 @@ export default function Dashboard() {
       </div>
 
       {/* Info footer */}
-      <div className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-soft flex items-start gap-3.5">
-        <div className="p-2 rounded-xl bg-slate-100 text-slate-600 shrink-0 mt-0.5">
+      <div className="p-5 bg-white dark:bg-neutral-900/90 border border-slate-200/80 dark:border-neutral-800 rounded-2xl shadow-soft flex items-start gap-3.5">
+        <div className="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5">
           <Terminal size={16} />
         </div>
         <div>
-          <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-wider">
+          <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
             Architecture Note
           </h3>
-          <p className="text-xs text-slate-500 leading-relaxed mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-1">
             CipherShield is architected with strongly-typed request/response interfaces, ready to
             plug directly into a FastAPI backend for real-time encryption, hashing, and ML inference.
           </p>

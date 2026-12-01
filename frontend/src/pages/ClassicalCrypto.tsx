@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Trash2, Info } from 'lucide-react';
-import { mockClassicalCrypto } from '../data/mockData';
+import { apiClassicalCrypto } from '../services/api';
 import {
   PageHeader,
   ModeToggle,
@@ -68,7 +68,7 @@ export default function ClassicalCrypto() {
     setResult('');
     setLoading(true);
     try {
-      const res = await mockClassicalCrypto(algorithm, mode, inputText, key);
+      const res = await apiClassicalCrypto(algorithm, mode, inputText, key);
       setResult(res.result);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'An error occurred.');
@@ -99,7 +99,6 @@ export default function ClassicalCrypto() {
       />
 
       <div className="panel-surface space-y-6">
-        {/* Algorithm selector */}
         <div>
           <span className="section-label block mb-2.5">Select Cipher Algorithm</span>
           <div className="flex flex-wrap gap-2">
@@ -110,7 +109,7 @@ export default function ClassicalCrypto() {
                 className={`px-3.5 py-2 text-xs sm:text-sm rounded-xl border font-medium transition-all duration-150 ${
                   algorithm === alg
                     ? 'bg-green-600 text-white border-green-600 shadow-sm shadow-green-600/20'
-                    : 'bg-slate-50/80 text-slate-600 border-slate-200/80 hover:border-slate-300 hover:bg-white hover:text-slate-900'
+                    : 'bg-slate-50/80 text-slate-600 border-slate-200/80 hover:border-slate-300 hover:bg-white hover:text-slate-900 dark:bg-neutral-950 dark:text-slate-300 dark:border-neutral-800 dark:hover:border-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-white'
                 }`}
               >
                 {ALGORITHM_CONFIG[alg].label}
@@ -119,16 +118,14 @@ export default function ClassicalCrypto() {
           </div>
         </div>
 
-        {/* Key help text */}
-        <div className="flex items-start gap-2.5 p-3.5 bg-slate-50 border border-slate-200/70 rounded-xl text-xs text-slate-600">
-          <Info size={15} className="text-green-600 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 p-3.5 bg-slate-50 dark:bg-neutral-950/70 border border-slate-200/70 dark:border-neutral-800 rounded-xl text-xs text-slate-600 dark:text-slate-300">
+          <Info size={15} className="text-green-600 dark:text-green-400 shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold text-slate-800">{config.label}:</span>{' '}
+            <span className="font-semibold text-slate-800 dark:text-slate-100">{config.label}:</span>{' '}
             {config.keyHelp}
           </div>
         </div>
 
-        {/* Mode & Key Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-end">
           <div>
             <span className="section-label block mb-2">Operation Mode</span>
@@ -150,7 +147,6 @@ export default function ClassicalCrypto() {
           </div>
         </div>
 
-        {/* Text input */}
         <div>
           <label className="section-label block mb-1.5" htmlFor="input-text">
             {mode === 'encrypt' ? 'Plaintext Message' : 'Ciphertext Input'}
@@ -165,10 +161,8 @@ export default function ClassicalCrypto() {
           />
         </div>
 
-        {/* Error */}
         {error && <Alert level="error" message={error} />}
 
-        {/* Actions */}
         <div className="flex items-center gap-2.5 pt-1">
           <button
             onClick={handleSubmit}
@@ -184,9 +178,8 @@ export default function ClassicalCrypto() {
           </button>
         </div>
 
-        {/* Result */}
         {result && (
-          <div className="pt-2 border-t border-slate-100">
+          <div className="pt-2 border-t border-slate-100 dark:border-neutral-800">
             <ResultBox
               value={result}
               label={mode === 'encrypt' ? 'Encrypted Output' : 'Decrypted Output'}

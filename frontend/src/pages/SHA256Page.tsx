@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, XCircle, Trash2, Hash, ShieldCheck } from 'lucide-react';
-import { mockSHA256, mockVerifySHA256 } from '../data/mockData';
+import { apiGenerateSHA256, apiVerifySHA256 } from '../services/api';
 import {
   PageHeader,
   Alert,
@@ -10,18 +10,17 @@ import {
 } from '../components/ui';
 
 export default function SHA256Page() {
-  // ── Hash section ──────────────────────────────────────────────────────────
-  const [hashInput, setHashInput]   = useState('');
-  const [hashResult, setHashResult] = useState('');
+  const [hashInput, setHashInput]     = useState('');
+  const [hashResult, setHashResult]   = useState('');
   const [hashLoading, setHashLoading] = useState(false);
-  const [hashError, setHashError]   = useState('');
+  const [hashError, setHashError]     = useState('');
 
   const handleGenerateHash = async () => {
     setHashError('');
     setHashResult('');
     setHashLoading(true);
     try {
-      const res = await mockSHA256(hashInput);
+      const res = await apiGenerateSHA256(hashInput);
       setHashResult(res.hash);
     } catch (e) {
       setHashError(e instanceof Error ? e.message : 'Failed to generate hash.');
@@ -36,7 +35,6 @@ export default function SHA256Page() {
     setHashError('');
   };
 
-  // ── Verify section ────────────────────────────────────────────────────────
   const [verifyText, setVerifyText]       = useState('');
   const [verifyHash, setVerifyHash]       = useState('');
   const [verifyResult, setVerifyResult]   = useState<boolean | null>(null);
@@ -48,7 +46,7 @@ export default function SHA256Page() {
     setVerifyResult(null);
     setVerifyLoading(true);
     try {
-      const res = await mockVerifySHA256(verifyText, verifyHash);
+      const res = await apiVerifySHA256(verifyText, verifyHash);
       setVerifyResult(res.match);
     } catch (e) {
       setVerifyError(e instanceof Error ? e.message : 'Verification failed.');
@@ -72,15 +70,14 @@ export default function SHA256Page() {
       />
 
       <div className="space-y-6">
-        {/* ── Hash Generator ──────────────────────────────────────────────── */}
         <section className="panel-surface space-y-5">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-green-50 border border-green-200/70 flex items-center justify-center text-green-600">
+            <div className="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-500/10 border border-green-200/70 dark:border-green-500/25 flex items-center justify-center text-green-600 dark:text-green-400">
               <Hash size={16} />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">Digest Generator</h2>
-              <p className="text-xs text-slate-500">Compute a unique 64-character hex digest for any payload.</p>
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">Digest Generator</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Compute a unique 64-character hex digest for any payload.</p>
             </div>
           </div>
 
@@ -114,9 +111,8 @@ export default function SHA256Page() {
             </button>
           </div>
 
-          {/* Result */}
           {hashResult && (
-            <div className="pt-2 border-t border-slate-100 space-y-2">
+            <div className="pt-2 border-t border-slate-100 dark:border-neutral-800 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="section-label mb-0">SHA-256 Hex Digest</span>
                 <CopyButton text={hashResult} />
@@ -128,15 +124,14 @@ export default function SHA256Page() {
           )}
         </section>
 
-        {/* ── Hash Verifier ───────────────────────────────────────────────── */}
         <section className="panel-surface space-y-5">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-green-50 border border-green-200/70 flex items-center justify-center text-green-600">
+            <div className="w-8 h-8 rounded-lg bg-green-50 dark:bg-green-500/10 border border-green-200/70 dark:border-green-500/25 flex items-center justify-center text-green-600 dark:text-green-400">
               <ShieldCheck size={16} />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">Integrity Verifier</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">Integrity Verifier</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Confirm that data has not been altered by comparing against an expected SHA-256 hash.
               </p>
             </div>
@@ -186,13 +181,12 @@ export default function SHA256Page() {
             </button>
           </div>
 
-          {/* Verification result */}
           {verifyResult !== null && (
             <div
               className={`flex items-center gap-3.5 p-4 rounded-xl border ${
                 verifyResult
-                  ? 'bg-green-50/70 border-green-200'
-                  : 'bg-rose-50/70 border-rose-200'
+                  ? 'bg-green-50/70 border-green-200 dark:bg-green-950/40 dark:border-green-800/60'
+                  : 'bg-rose-50/70 border-rose-200 dark:bg-rose-950/40 dark:border-rose-800/60'
               }`}
             >
               {verifyResult ? (
@@ -201,10 +195,10 @@ export default function SHA256Page() {
                 <XCircle size={22} className="text-rose-500 shrink-0" />
               )}
               <div>
-                <p className={`font-bold text-sm ${verifyResult ? 'text-green-800' : 'text-rose-800'}`}>
+                <p className={`font-bold text-sm ${verifyResult ? 'text-green-800 dark:text-green-300' : 'text-rose-800 dark:text-rose-300'}`}>
                   {verifyResult ? 'Hashes match — Data integrity verified' : 'Hashes do not match — Data may be tampered'}
                 </p>
-                <p className="text-xs text-slate-600 mt-0.5">
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                   {verifyResult
                     ? 'The computed SHA-256 digest of the input matches the expected hash.'
                     : 'The computed digest differs from the expected hash provided.'}
@@ -215,7 +209,7 @@ export default function SHA256Page() {
         </section>
 
         <SectionDivider label="Cryptographic Properties" />
-        <div className="p-4 bg-white border border-slate-200/80 rounded-2xl shadow-soft text-xs text-slate-600 leading-relaxed">
+        <div className="p-4 bg-white dark:bg-neutral-900/90 border border-slate-200/80 dark:border-neutral-800 rounded-2xl shadow-soft text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
           SHA-256 (Secure Hash Algorithm 256-bit) produces a fixed-length 64-character hexadecimal digest
           from any input. As a cryptographic one-way function, the original input cannot be reversed from
           the digest, and even a single-bit change triggers a completely different output (avalanche effect).
